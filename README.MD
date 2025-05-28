@@ -11,7 +11,9 @@ It is also recommended to use the [VSCode Extension for Retro Assembler](https:/
 
 [simple increment](simpleIncrement.6502.asm) - A simple get-started, showing the makefile is fully working
 
-[AL03-test-program-1](AL03-test-program-1.6502.asm) - Example 1 from [Assembly Lines: The Complete Book](https://archive.org/details/AssemblyLinesCompleteWagner)
+[AL03-test-program-1](AL03-test-program-1.6502.asm) - Example 1 from [Assembly Lines: The Complete Book](https://archive.org/details/AssemblyLinesCompleteWagner) giving a 'Hello World'-like example.
+
+[AL04-loop-program-1](AL04-loop-program-1.6502.asm) - Example 2 from [Assembly Lines: The Complete Book](https://archive.org/details/AssemblyLinesCompleteWagner) demonstrating a loop in assembly.
 
 ### Useful Links
 

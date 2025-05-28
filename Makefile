@@ -9,7 +9,7 @@ AC= $(shell grep alias\ ac= ~/.bashrc | awk -F"'" '{print $$2}')
 
 .PHONY: all clean simpleIncrement
 
-all: simpleIncrement AL03-test-program-1
+all: simpleIncrement AL03-test-program-1 AL04-loop-program-1
 
 simpleIncrement:
 	$(RA) -x -C=6502 simpleIncrement.6502.asm simpleIncrement.bin
@@ -20,6 +20,11 @@ AL03-test-program-1:
 	$(RA) -x -C=6502 AL03-test-program-1.6502.asm AL03-test-program-1.bin
 	$(AC) -pro140 AL03-test-program-1.po volume2
 	$(AC) -p AL03-test-program-1.po AL03-test-program-1.bin bin 2048 < AL03-test-program-1.bin
+
+AL04-loop-program-1:
+	$(RA) -x -C=6502 AL04-loop-program-1.6502.asm AL04-loop-program-1.bin
+	$(AC) -pro140 AL04-loop-program-1.po volume2
+	$(AC) -p AL04-loop-program-1.po AL04-loop-program-1.bin bin 2048 < AL04-loop-program-1.bin
 
 clean:
 	rm *.po *.bin
