@@ -9,10 +9,17 @@ It is also recommended to use the [VSCode Extension for Retro Assembler](https:/
 
 ### Examples
 
+To Build:
+```
+make clean; make -j
+```
+
+#### Starters
 [simple increment](simpleIncrement.6502.asm) - A simple get-started, showing the makefile is fully working
 
 [AL03-test-program-1](AL03-test-program-1.6502.asm) - Example from [Assembly Lines: The Complete Book](https://archive.org/details/AssemblyLinesCompleteWagner) giving a 'Hello World'-like example.
 
+#### Loops
 [AL04-loop-program-1](AL04-loop-program-1.6502.asm) - Example from [Assembly Lines: The Complete Book](https://archive.org/details/AssemblyLinesCompleteWagner) demonstrating a loop in assembly using BNE.
 
 [AL05-loop-program-2](AL05-loop-program-2.6502.asm) - Example from [Assembly Lines: The Complete Book](https://archive.org/details/AssemblyLinesCompleteWagner) demonstrating a loop in assembly using BEQ.

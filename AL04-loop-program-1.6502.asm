@@ -1,5 +1,5 @@
 .target "6502"
-.org $300
+.org $800 ; This worked at $300, although my disk starts at $300 - apple commander thing?
 
 HOME .equ $FC58
 START JSR HOME  ; CLEAR SCREEN
