@@ -5,17 +5,21 @@
 # alias acx='java -jar /home/$USER/Apps/AppleCommander-acx-1.9.0.jar'
 
 RA= $(shell grep alias\ ra= ~/.bashrc | awk -F"'" '{print $$2}')
-AC = $(shell grep alias\ ac= ~/.bashrc | awk -F"'" '{print $$2}')
+AC= $(shell grep alias\ ac= ~/.bashrc | awk -F"'" '{print $$2}')
 
 .PHONY: all clean simpleIncrement
 
-all: clean simpleIncrement
+all: simpleIncrement AL03-test-program-1
 
 simpleIncrement:
 	$(RA) -x -C=6502 simpleIncrement.6502.asm simpleIncrement.bin
 	$(AC) -pro140 simpleIncrement.po volume2
 	$(AC) -p simpleIncrement.po simpleIncrement.bin bin 2048 < simpleIncrement.bin
 
+AL03-test-program-1:
+	$(RA) -x -C=6502 AL03-test-program-1.6502.asm AL03-test-program-1.bin
+	$(AC) -pro140 AL03-test-program-1.po volume2
+	$(AC) -p AL03-test-program-1.po AL03-test-program-1.bin bin 2048 < AL03-test-program-1.bin
 
 clean:
-	rm simpleIncrement.po simpleIncrement.bin
+	rm *.po *.bin
