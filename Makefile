@@ -51,5 +51,10 @@ AL05-paddle-program-1:
 	$(AC) -pro140 AL05-paddle-program-1.po volume2
 	$(AC) -p AL05-paddle-program-1.po AL05-paddle-program-1.bin bin 2048 < AL05-paddle-program-1.bin
 
+AL05-paddle-program-1a:
+	$(RA) -x -C=65C02 AL05-paddle-program-1a.65C02.asm AL05-paddle-program-1a.bin
+	$(AC) -pro140 AL05-paddle-program-1a.po volume2
+	$(AC) -p AL05-paddle-program-1a.po AL05-paddle-program-1a.bin bin 2048 < AL05-paddle-program-1a.bin
+
 clean:
 	rm *.po *.bin
