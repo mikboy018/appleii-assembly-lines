@@ -9,7 +9,15 @@ AC= $(shell grep alias\ ac= ~/.bashrc | awk -F"'" '{print $$2}')
 
 .PHONY: all clean simpleIncrement
 
-all: simpleIncrement AL03-test-program-1 AL04-loop-program-1 AL05-loop-program-2 AL05-loop-program-2a AL05-loop-program-2b AL05-loop-program-3 AL05-paddle-program-1
+all: simpleIncrement chap3 chap4 chap5 chap6
+
+chap3: AL03-test-program-1
+
+chap4: AL04-loop-program-1
+
+chap5: AL05-loop-program-2 AL05-loop-program-2a AL05-loop-program-2b AL05-loop-program-3 AL05-paddle-program-1
+
+chap6: AL06-paddle-program-2a AL06-keyboard-program-1a AL06-keyboard-program-1b
 
 simpleIncrement:
 	$(RA) -x -C=6502 simpleIncrement.6502.asm simpleIncrement.bin
@@ -55,6 +63,22 @@ AL05-paddle-program-1a:
 	$(RA) -x -C=65C02 AL05-paddle-program-1a.65C02.asm AL05-paddle-program-1a.bin
 	$(AC) -pro140 AL05-paddle-program-1a.po volume2
 	$(AC) -p AL05-paddle-program-1a.po AL05-paddle-program-1a.bin bin 2048 < AL05-paddle-program-1a.bin
+
+AL06-paddle-program-2a:
+	$(RA) -x -C=65C02 AL06-paddle-program-2a.65C02.asm AL06-paddle-program-2a.bin
+	$(AC) -pro140 AL06-paddle-program-2a.po volume2
+	$(AC) -p AL06-paddle-program-2a.po AL06-paddle-program-2a.bin bin 2048 < AL06-paddle-program-2a.bin
+
+AL06-keyboard-program-1a:
+	$(RA) -x -C=65C02 AL06-keyboard-program-1a.65C02.asm AL06-keyboard-program-1a.bin
+	$(AC) -pro140 AL06-keyboard-program-1a.po volume2
+	$(AC) -p AL06-keyboard-program-1a.po AL06-keyboard-program-1a.bin bin 2048 < AL06-keyboard-program-1a.bin
+
+AL06-keyboard-program-1b:
+	$(RA) -x -C=65C02 AL06-keyboard-program-1b.65C02.asm AL06-keyboard-program-1b.bin
+	$(AC) -pro140 AL06-keyboard-program-1b.po volume2
+	$(AC) -p AL06-keyboard-program-1b.po AL06-keyboard-program-1b.bin bin 2048 < AL06-keyboard-program-1b.bin
+
 
 clean:
 	rm *.po *.bin
