@@ -9,7 +9,7 @@ AC= $(shell grep alias\ ac= ~/.bashrc | awk -F"'" '{print $$2}')
 
 .PHONY: all clean simpleIncrement
 
-all: simpleIncrement chap3 chap4 chap5 chap6
+all: simpleIncrement chap3 chap4 chap5 chap6 chap7
 
 chap3: AL03-test-program-1
 
@@ -18,6 +18,8 @@ chap4: AL04-loop-program-1
 chap5: AL05-loop-program-2 AL05-loop-program-2a AL05-loop-program-2b AL05-loop-program-3 AL05-paddle-program-1
 
 chap6: AL06-paddle-program-2a AL06-keyboard-program-1a AL06-keyboard-program-1b
+
+chap7: AL07-data-program AL07-screen-clear-program-1a AL07-screen-clear-program-1b
 
 simpleIncrement:
 	$(RA) -x -C=6502 simpleIncrement.6502.asm simpleIncrement.bin
@@ -79,6 +81,20 @@ AL06-keyboard-program-1b:
 	$(AC) -pro140 AL06-keyboard-program-1b.po volume2
 	$(AC) -p AL06-keyboard-program-1b.po AL06-keyboard-program-1b.bin bin 2048 < AL06-keyboard-program-1b.bin
 
+AL07-data-program:
+	$(RA) -x -C=65C02 AL07-data-program.65C02.asm AL07-data-program.bin
+	$(AC) -pro140 AL07-data-program.po volume2
+	$(AC) -p AL07-data-program.po AL07-data-program.bin bin 2048 < AL07-data-program.bin
+
+AL07-screen-clear-program-1a:
+	$(RA) -x -C=65C02 AL07-screen-clear-program-1a.65C02.asm AL07-screen-clear-program-1a.bin
+	$(AC) -pro140 AL07-screen-clear-program-1a.po volume2
+	$(AC) -p AL07-screen-clear-program-1a.po AL07-screen-clear-program-1a.bin bin 2048 < AL07-screen-clear-program-1a.bin
+
+AL07-screen-clear-program-1b:
+	$(RA) -x -C=65C02 AL07-screen-clear-program-1b.65C02.asm AL07-screen-clear-program-1b.bin
+	$(AC) -pro140 AL07-screen-clear-program-1b.po volume2
+	$(AC) -p AL07-screen-clear-program-1b.po AL07-screen-clear-program-1b.bin bin 2048 < AL07-screen-clear-program-1b.bin
 
 clean:
 	rm *.po *.bin

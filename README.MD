@@ -1,7 +1,7 @@
 # Apple II Programming Examples
 ## Assembly
 
-All examples use [Retro Assembler](https://enginedesigns.net/retroassembler/) for assembly and [Apple Commander](https://applecommander.github.io/) for adding the binary data to a disk image for use with [AppleIIJS](https://www.scullinsteel.com/apple2/) or [AppleIIJSe](https://www.scullinsteel.com/apple//e)
+All examples use [Retro Assembler](https://enginedesigns.net/retroassembler/) for assembly and [Apple Commander](https://applecommander.github.io/) for adding the binary data to a disk image for use with [AppleIIJS](https://www.scullinsteel.com/apple2/) or [AppleIIJSe](https://www.scullinsteel.com/apple//e) or [Apple2ts](https://apple2ts.com/)
 
 The [Makefile](Makefile) assumes Retro Assembler is setup in linux (including dotnet 6.0), per the [instructions](https://enginedesigns.net/post/2021/01/how_to_install_dotnet_on_linux_and_macos/), as well as AppleCommander, with `ac` and `acx`. The call to Retro Assembler & Apple Commander should be aliased as referenced in the Makefile.
 
