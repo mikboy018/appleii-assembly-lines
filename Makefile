@@ -9,7 +9,7 @@ AC= $(shell grep alias\ ac= ~/.bashrc | awk -F"'" '{print $$2}')
 
 .PHONY: all clean simpleIncrement
 
-all: simpleIncrement chap3 chap4 chap5 chap6 chap7
+all: simpleIncrement chap3 chap4 chap5 chap6 chap7 chap8
 
 chap3: AL03-test-program-1
 
@@ -20,6 +20,8 @@ chap5: AL05-loop-program-2 AL05-loop-program-2a AL05-loop-program-2b AL05-loop-p
 chap6: AL06-paddle-program-2a AL06-keyboard-program-1a AL06-keyboard-program-1b
 
 chap7: AL07-data-program AL07-screen-clear-program-1a AL07-screen-clear-program-1b
+
+chap8: AL08-sound-routine-2 AL08-sound-routine-3 AL08-sound-routine-4 AL08-sound-routine-5
 
 simpleIncrement:
 	$(RA) -x -C=6502 simpleIncrement.6502.asm simpleIncrement.bin
@@ -95,6 +97,27 @@ AL07-screen-clear-program-1b:
 	$(RA) -x -C=65C02 AL07-screen-clear-program-1b.65C02.asm AL07-screen-clear-program-1b.bin
 	$(AC) -pro140 AL07-screen-clear-program-1b.po volume2
 	$(AC) -p AL07-screen-clear-program-1b.po AL07-screen-clear-program-1b.bin bin 2048 < AL07-screen-clear-program-1b.bin
+
+AL08-sound-routine-2:
+	$(RA) -x -C=65C02 AL08-sound-routine-2.65C02.asm AL08-sound-routine-2.bin
+	$(AC) -pro140 AL08-sound-routine-2.po volume2
+	$(AC) -p AL08-sound-routine-2.po AL08-sound-routine-2.bin bin 2048 < AL08-sound-routine-2.bin
+
+AL08-sound-routine-3:
+	$(RA) -x -C=65C02 AL08-sound-routine-3.65C02.asm AL08-sound-routine-3.bin
+	$(AC) -pro140 AL08-sound-routine-3.po volume2
+	$(AC) -p AL08-sound-routine-3.po AL08-sound-routine-3.bin bin 2048 < AL08-sound-routine-3.bin
+
+AL08-sound-routine-4:
+	$(RA) -x -C=65C02 AL08-sound-routine-4.65C02.asm AL08-sound-routine-4.bin
+	$(AC) -pro140 AL08-sound-routine-4.po volume2
+	$(AC) -p AL08-sound-routine-4.po AL08-sound-routine-4.bin bin 2048 < AL08-sound-routine-4.bin
+
+AL08-sound-routine-5:
+	$(RA) -x -C=65C02 AL08-sound-routine-5.65C02.asm AL08-sound-routine-5.bin
+	$(AC) -pro140 AL08-sound-routine-5.po volume2
+	$(AC) -p AL08-sound-routine-5.po AL08-sound-routine-5.bin bin 2048 < AL08-sound-routine-5.bin
+
 
 clean:
 	rm *.po *.bin
