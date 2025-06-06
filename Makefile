@@ -23,6 +23,8 @@ chap7: AL07-data-program AL07-screen-clear-program-1a AL07-screen-clear-program-
 
 chap8: AL08-sound-routine-2 AL08-sound-routine-3 AL08-sound-routine-4 AL08-sound-routine-5
 
+chap9: AL09-byte-display-program-1 AL09-byte-display-program-2
+
 simpleIncrement:
 	$(RA) -x -C=6502 simpleIncrement.6502.asm simpleIncrement.bin
 	$(AC) -pro140 simpleIncrement.po volume2
@@ -118,6 +120,15 @@ AL08-sound-routine-5:
 	$(AC) -pro140 AL08-sound-routine-5.po volume2
 	$(AC) -p AL08-sound-routine-5.po AL08-sound-routine-5.bin bin 2048 < AL08-sound-routine-5.bin
 
+AL09-byte-display-program-1:
+	$(RA) -x -C=65C02 AL09-byte-display-program-1.65C02.asm AL09-byte-display-program-1.bin
+	$(AC) -pro140 AL09-byte-display-program-1.po volume2
+	$(AC) -p AL09-byte-display-program-1.po AL09-byte-display-program-1.bin bin 2048 < AL09-byte-display-program-1.bin
+
+AL09-byte-display-program-2:
+	$(RA) -x -C=65C02 AL09-byte-display-program-2.65C02.asm AL09-byte-display-program-2.bin
+	$(AC) -pro140 AL09-byte-display-program-2.po volume2
+	$(AC) -p AL09-byte-display-program-2.po AL09-byte-display-program-2.bin bin 2048 < AL09-byte-display-program-2.bin
 
 clean:
 	rm *.po *.bin
