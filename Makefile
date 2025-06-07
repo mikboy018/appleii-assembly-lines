@@ -25,6 +25,8 @@ chap8: AL08-sound-routine-2 AL08-sound-routine-3 AL08-sound-routine-4 AL08-sound
 
 chap9: AL09-byte-display-program-1 AL09-byte-display-program-2
 
+chap10: AL10-ADC-sample-program-1 AL10-ADC-sample-program-2 AL10-ADC-sample-program-3 AL10-ADC-sample-program-4
+
 simpleIncrement:
 	$(RA) -x -C=6502 simpleIncrement.6502.asm simpleIncrement.bin
 	$(AC) -pro140 simpleIncrement.po volume2
@@ -129,6 +131,26 @@ AL09-byte-display-program-2:
 	$(RA) -x -C=65C02 AL09-byte-display-program-2.65C02.asm AL09-byte-display-program-2.bin
 	$(AC) -pro140 AL09-byte-display-program-2.po volume2
 	$(AC) -p AL09-byte-display-program-2.po AL09-byte-display-program-2.bin bin 2048 < AL09-byte-display-program-2.bin
+
+AL10-ADC-sample-program-1:
+	$(RA) -x -C=65C02 AL10-ADC-sample-program-1.65C02.asm AL10-ADC-sample-program-1.bin
+	$(AC) -pro140 AL10-ADC-sample-program-1.po volume2
+	$(AC) -p AL10-ADC-sample-program-1.po AL10-ADC-sample-program-1.bin bin 2048 < AL10-ADC-sample-program-1.bin
+
+AL10-ADC-sample-program-2:
+	$(RA) -x -C=65C02 AL10-ADC-sample-program-2.65C02.asm AL10-ADC-sample-program-2.bin
+	$(AC) -pro140 AL10-ADC-sample-program-2.po volume2
+	$(AC) -p AL10-ADC-sample-program-2.po AL10-ADC-sample-program-2.bin bin 2048 < AL10-ADC-sample-program-2.bin
+
+AL10-ADC-sample-program-3:
+	$(RA) -x -C=65C02 AL10-ADC-sample-program-3.65C02.asm AL10-ADC-sample-program-3.bin
+	$(AC) -pro140 AL10-ADC-sample-program-3.po volume2
+	$(AC) -p AL10-ADC-sample-program-3.po AL10-ADC-sample-program-3.bin bin 2048 < AL10-ADC-sample-program-3.bin
+
+AL10-ADC-sample-program-4:
+	$(RA) -x -C=65C02 AL10-ADC-sample-program-4.65C02.asm AL10-ADC-sample-program-4.bin
+	$(AC) -pro140 AL10-ADC-sample-program-4.po volume2
+	$(AC) -p AL10-ADC-sample-program-4.po AL10-ADC-sample-program-4.bin bin 2048 < AL10-ADC-sample-program-4.bin
 
 clean:
 	rm *.po *.bin
