@@ -9,7 +9,7 @@ AC= $(shell grep alias\ ac= ~/.bashrc | awk -F"'" '{print $$2}')
 
 .PHONY: all clean simpleIncrement
 
-all: simpleIncrement chap3 chap4 chap5 chap6 chap7 chap8
+all: simpleIncrement chap3 chap4 chap5 chap6 chap7 chap8 chap9 chap10
 
 chap3: AL03-test-program-1
 
