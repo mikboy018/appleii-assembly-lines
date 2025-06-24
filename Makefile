@@ -25,7 +25,7 @@ chap8: AL08-sound-routine-2 AL08-sound-routine-3 AL08-sound-routine-4 AL08-sound
 
 chap9: AL09-byte-display-program-1 AL09-byte-display-program-2
 
-chap10: AL10-ADC-sample-program-1 AL10-ADC-sample-program-2 AL10-ADC-sample-program-3 AL10-ADC-sample-program-4
+chap10: AL10-ADC-sample-program-1 AL10-ADC-sample-program-2 AL10-ADC-sample-program-3 AL10-ADC-sample-program-4 AL10-ADC-sample-program-5a
 
 simpleIncrement:
 	$(RA) -x -C=6502 simpleIncrement.6502.asm simpleIncrement.bin
@@ -151,6 +151,12 @@ AL10-ADC-sample-program-4:
 	$(RA) -x -C=65C02 AL10-ADC-sample-program-4.65C02.asm AL10-ADC-sample-program-4.bin
 	$(AC) -pro140 AL10-ADC-sample-program-4.po volume2
 	$(AC) -p AL10-ADC-sample-program-4.po AL10-ADC-sample-program-4.bin bin 2048 < AL10-ADC-sample-program-4.bin
+
+AL10-ADC-sample-program-5a:
+	$(RA) -x -C=65C02 AL10-ADC-sample-program-5a.65C02.asm AL10-ADC-sample-program-5a.bin
+	$(AC) -pro140 AL10-ADC-sample-program-5a.po volume2
+	$(AC) -p AL10-ADC-sample-program-5a.po AL10-ADC-sample-program-5a.bin bin 2048 < AL10-ADC-sample-program-5a.bin
+
 
 clean:
 	rm *.po *.bin
